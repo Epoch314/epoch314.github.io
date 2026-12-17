@@ -32,7 +32,13 @@ const related = (await getCollection("articles", (a) => !a.data.draft && a.id !=
 
 <Base title={article.data.title} description={article.data.description}>
   <article>
-    <header class="article-hero wrap">
+    <div class="win">
+      <div class="winhead">
+        <span class="sig">●</span>
+        <span>article // {article.data.tags[0] ?? "essay"}</span>
+        <span>{readingTime(article)}</span>
+      </div>
+      <header class="article-hero">
       <div class="kicker-line">
         <span class="kicker">{article.data.tags[0] ?? "essay"}</span>
       </div>
@@ -57,6 +63,7 @@ const related = (await getCollection("articles", (a) => !a.data.draft && a.id !=
 
     <div class="prose">
       <Content />
+    </div>
     </div>
 
     <div class="field-notes">

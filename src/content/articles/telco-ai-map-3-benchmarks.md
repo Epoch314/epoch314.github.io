@@ -13,6 +13,21 @@ The [Benchmarks and Leaderboards](https://github.com/Epoch314/awesome-telco-ai)
 region of the map is short — a dozen entries — but it does more work than any
 other.
 
+<figure>
+  <div class="fighead"><span class="figno">FIG.01</span><span>EVIDENCE LADDER</span><span>SCAN: COMPLETE</span></div>
+  <svg viewBox="0 0 760 220" role="img" aria-label="Evidence ladder with three rungs: promised, piloted, deployed">
+    <path class="fg" d="M0 55 h760 M0 110 h760 M0 165 h760"/>
+    <rect class="fa" x="60" y="150" width="640" height="18" opacity="0.9"/>
+    <rect class="fa" x="60" y="95" width="380" height="18" opacity="0.4"/>
+    <rect class="fa" x="60" y="40" width="170" height="18" opacity="0.18"/>
+    <text class="fta" x="60" y="142">████ DEPLOYED — production KPIs, named operators</text>
+    <text class="ft" x="60" y="87">▓▓▓▓ PILOTED — field trial numbers, named testbed</text>
+    <text class="ft" x="60" y="32">▒▒ PROMISED — roadmap slides, vendor decks</text>
+    <text class="ft" x="700" y="200" text-anchor="end" font-size="9">EVIDENCE SCALE ↑</text>
+  </svg>
+  <figcaption><span class="figno">FIG.01 //</span> The evidence ladder. Most AI-RAN claims live on the bottom rung; the map's admission policy is to label which rung every claim sits on.</figcaption>
+</figure>
+
 ## The knowledge tests
 
 [TeleQnA](https://github.com/netop-team/TeleQnA) asks ten thousand questions

@@ -18,11 +18,24 @@ const more = rest.slice(0, 4);
 <Base>
   <section class="masthead wrap">
     <p class="tagline">The Telco AI &amp; Cloud review</p>
-    <h1>Epoch<span class="pi">314</span></h1>
+    <h1>epoch<span class="pi">314</span></h1>
     <p class="mission">
       Evidence-first writing on AI and cloud in telecom networks — from the radio to
       the core to operations. <em>Signal, not vendor theatre.</em>
     </p>
+    <div class="chips">
+      <span class="chip"><b>●</b> signal locked</span>
+      <span class="chip">est. 2026</span>
+      <span class="chip">open maps · no tracking</span>
+    </div>
+    <svg class="wave" viewBox="0 0 900 48" width="900" height="48" preserveAspectRatio="none" aria-hidden="true">
+      {[
+        [0, 18, 12], [9, 10, 28], [18, 4, 40], [27, 14, 20], [36, 22, 4], [45, 8, 32],
+        [54, 16, 16], [63, 2, 44], [72, 12, 24], [81, 20, 8], [90, 6, 36], [99, 14, 20],
+        [108, 24, 1], [117, 10, 28], [126, 18, 12], [135, 4, 40], [144, 16, 16],
+        [153, 22, 4], [162, 8, 32], [171, 12, 24],
+      ].map(([x, y, h]) => <rect class="b" x={x} y={y} width="6" height={h} />)}
+    </svg>
   </section>
 
   <div class="wrap">

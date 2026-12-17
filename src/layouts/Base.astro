@@ -6,17 +6,17 @@ interface Props {
   description?: string;
 }
 
-const SITE_NAME = "Epoch314";
+const SITE_NAME = "epoch314";
 const SITE_TAGLINE = "The Telco AI & Cloud review";
-const { title, description = "Epoch314 — the Telco AI & Cloud review. Evidence-first writing on AI, cloud and the networks in between." } = Astro.props;
+const { title, description = "epoch314 — the Telco AI & Cloud review. Evidence-first writing on AI, cloud and telecom networks. Signal, not vendor theatre." } = Astro.props;
 
 const pageTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} — ${SITE_TAGLINE}`;
 
 const nav = [
-  { href: "/articles", label: "Articles" },
-  { href: "/series", label: "Series" },
-  { href: "/tags", label: "Topics" },
-  { href: "/about", label: "About" },
+  { href: "/articles", label: "articles" },
+  { href: "/series", label: "series" },
+  { href: "/tags", label: "topics" },
+  { href: "/about", label: "about" },
 ];
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
@@ -33,25 +33,25 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0a0f0d" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml" />
     <meta name="generator" content={Astro.generator} />
     <script is:inline>
       const stored = localStorage.getItem("theme");
-      const theme = stored ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.theme = stored ?? "dark";
     </script>
   </head>
   <body>
-    <header class="topbar">
+    <header class="statusbar">
       <div class="wrap">
-        <a class="wordmark" href="/">Epoch<span class="pi">314</span></a>
+        <a class="wordmark" href="/">epoch<span class="pi">314</span></a>
         <nav>
           {nav.map((item) => (
             <a href={item.href} aria-current={path === item.href ? "page" : undefined}>{item.label}</a>
           ))}
         </nav>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">◐ theme</button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">◐</button>
       </div>
     </header>
 
@@ -61,25 +61,31 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 
     <footer class="site-footer">
       <div class="wrap">
-        <div style="max-width: 32ch">
-          <a class="wordmark" href="/">Epoch<span class="pi">314</span></a>
-          <p style="margin-top: 0.75rem">
-            Evidence-first writing on AI, cloud and telecom networks — from the radio
-            to the core to operations. Signal, not vendor theatre.
+        <div class="brand">
+          <a class="wordmark" href="/">epoch<span class="pi">314</span></a>
+          <p>
+            Evidence-first writing on AI and cloud in telecom networks — from the
+            radio to the core to operations. Signal, not vendor theatre.
           </p>
         </div>
-        <ul>
-          <li><a href="/articles">Articles</a></li>
-          <li><a href="/series">Series</a></li>
-          <li><a href="/tags">Topics</a></li>
-          <li><a href="/about">About &amp; standards</a></li>
-        </ul>
-        <ul>
-          <li><a href="/rss.xml">RSS feed</a></li>
-          <li><a href="https://github.com/Epoch314/awesome-telco-ai">awesome-telco-ai</a></li>
-          <li><a href="https://github.com/Epoch314/awesome-telco-cloud">awesome-telco-cloud</a></li>
-          <li><a href="https://github.com/Epoch314">GitHub org</a></li>
-        </ul>
+        <div>
+          <div class="col-h">Site</div>
+          <ul>
+            <li><a href="/articles">articles</a></li>
+            <li><a href="/series">series</a></li>
+            <li><a href="/tags">topics</a></li>
+            <li><a href="/about">about &amp; standards</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="col-h">Elsewhere</div>
+          <ul>
+            <li><a href="/rss.xml">rss feed</a></li>
+            <li><a href="https://github.com/Epoch314/awesome-telco-ai">awesome-telco-ai</a></li>
+            <li><a href="https://github.com/Epoch314/awesome-telco-cloud">awesome-telco-cloud</a></li>
+            <li><a href="https://x.com/IamEpoch314">@IamEpoch314</a></li>
+          </ul>
+        </div>
       </div>
     </footer>
 

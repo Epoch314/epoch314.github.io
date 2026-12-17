@@ -13,6 +13,31 @@ RAN and core, user plane and control plane — from free, open source components
 The [awesome-telco-cloud](https://github.com/Epoch314/awesome-telco-cloud) map
 tracks them by generation, and the 5G column is no longer thin.
 
+<figure>
+  <div class="fighead"><span class="figno">FIG.01</span><span>OPEN STACK</span><span>ALL FOSS</span></div>
+  <svg viewBox="0 0 760 200" role="img" aria-label="Horizontal chain from radio to RAN to core to cloud, all open source">
+    <path class="fg" d="M0 60 h760 M0 130 h760"/>
+    <g class="fa">
+      <circle class="fp" cx="75" cy="100" r="6"/>
+      <path d="M75 100 L75 70 M75 78 L58 70 M75 78 L92 70"/>
+      <rect x="160" y="70" width="150" height="60"/>
+      <rect x="360" y="70" width="150" height="60"/>
+      <rect x="560" y="70" width="150" height="60"/>
+      <path d="M92 100 H160 M310 100 H360 M510 100 H560"/>
+    </g>
+    <text class="fti" x="235" y="95" text-anchor="middle">gNB CU/DU</text>
+    <text class="ft" x="235" y="112" text-anchor="middle" font-size="9">srsRAN · OAI · OCUDU</text>
+    <text class="fti" x="435" y="95" text-anchor="middle">5G CORE</text>
+    <text class="ft" x="435" y="112" text-anchor="middle" font-size="9">Open5GS · free5GC · ellacore</text>
+    <text class="fti" x="635" y="95" text-anchor="middle">CLOUD</text>
+    <text class="ft" x="635" y="112" text-anchor="middle" font-size="9">k8s · CNFs · eBPF UP</text>
+    <text class="fta" x="75" y="140" text-anchor="middle" font-size="9">SDR</text>
+    <text class="ft" x="75" y="175" text-anchor="middle">spectrum</text>
+    <text class="ft" x="435" y="175" text-anchor="middle">the open boundary ends where SIMs and spectrum begin</text>
+  </svg>
+  <figcaption><span class="figno">FIG.01 //</span> A complete mobile network from free components. What "open" buys you is audit, a lab and education — not spectrum, SIMs, or an integration budget.</figcaption>
+</figure>
+
 ## Cores
 
 Two projects anchor the space.
