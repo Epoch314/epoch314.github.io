@@ -11,8 +11,8 @@ const tags = allTags(await getCollection("articles")).map((t) => t.tag).slice(0,
     <span class="kicker-line"><span class="kicker">Subscribe</span></span>
     <h1 class="page-title">Stay in the band</h1>
     <p class="lede">
-      RSS works today. The email list — news and digests, filtered by topic —
-      is being set up and you can register below.
+      Coming soon — the email list is not active yet. RSS works today.
+      Registration opens once the list is live; nothing is collected before then.
     </p>
   </section>
 
@@ -36,7 +36,7 @@ const tags = allTags(await getCollection("articles")).map((t) => t.tag).slice(0,
             ))}
           </div>
         </div>
-        <button class="btn" type="submit" id="sub-btn">Register</button>
+        <button class="btn" type="submit" id="sub-btn" disabled>Coming soon</button>
         <p class="form-note" id="sub-note">
           Your address is stored only to send you new articles and digests on the
           topics you picked. Nothing else, no analytics, one click to leave.

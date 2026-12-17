@@ -12,6 +12,8 @@ interface Props {
 
 const SITE_NAME = "epoch314";
 const SITE_TAGLINE = "The Telco AI & Cloud review";
+const GOOGLE_SITE_VERIFICATION = ""; // set from Search Console, emits meta only when non-empty
+const ANALYTICS_SRC = ""; // privacy-respecting aggregate analytics script URL, emits only when non-empty
 const { title, article } = Astro.props;
 const description = Astro.props.description
   ?? "epoch314 — the Telco AI & Cloud review. Evidence-first writing on AI, cloud and telecom networks. Signal, not vendor theatre.";
@@ -39,6 +41,8 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    {GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} />}
+    {ANALYTICS_SRC && <script defer src={ANALYTICS_SRC}></script>}
     <link rel="canonical" href={canonicalURL} />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={pageTitle} />
