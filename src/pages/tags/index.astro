@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import { allTags } from "../../lib/content";
+import { allTags } from "../../utils/content";
 
 const tags = allTags(await getCollection("articles"));
 ---

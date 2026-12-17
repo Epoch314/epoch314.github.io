@@ -1,6 +1,6 @@
 import rss from "@astrojs/rss";
 import { getCollection } from "astro:content";
-import { published } from "../lib/content";
+import { published } from "../utils/content";
 
 export async function GET(context) {
   const articles = published(await getCollection("articles"));

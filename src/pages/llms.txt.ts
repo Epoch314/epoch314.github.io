@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
-import { published, allTags } from "../lib/content";
+import { published, allTags } from "../utils/content";
 
 const SITE = "https://epoch314.github.io";
 

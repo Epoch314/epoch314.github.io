@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { getCollection } from "astro:content";
-import { allTags } from "../lib/content";
+import { allTags } from "../utils/content";
 
 const tags = allTags(await getCollection("articles")).map((t) => t.tag).slice(0, 8);
 ---

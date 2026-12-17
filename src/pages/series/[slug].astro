@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import ArticleRow from "../../components/ArticleRow.astro";
-import { seriesArticles } from "../../lib/content";
+import { seriesArticles } from "../../utils/content";
 
 export async function getStaticPaths() {
   const series = await getCollection("series");

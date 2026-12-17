@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import ArticleRow from "../../components/ArticleRow.astro";
-import { published } from "../../lib/content";
+import { published } from "../../utils/content";
 
 export async function getStaticPaths() {
   const tags = new Set<string>();

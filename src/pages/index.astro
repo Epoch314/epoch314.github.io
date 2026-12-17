@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import ArticleRow from "../components/ArticleRow.astro";
 import SeriesCard from "../components/SeriesCard.astro";
-import { published, allTags } from "../lib/content";
+import { published, allTags } from "../utils/content";
 
 const articles = published(await getCollection("articles"));
 const series = (await getCollection("series")).sort((a, b) =>
