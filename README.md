@@ -57,22 +57,12 @@ frontmatter fails the Action visibly instead of publishing something wrong.
   email-list registrations from `/subscribe` in KV
 - `.github/workflows/deploy.yml` — build + deploy to GitHub Pages
 
-## Email list (optional, server-free until you want it)
+## Email list (prepared, activates later)
 
-The `/subscribe` page renders a topic-checkboxed registration form. It is inert
-until you deploy the included worker:
-
-```bash
-cd worker/subscribe
-wrangler login
-wrangler kv namespace create SUBS     # put the id in wrangler.toml
-wrangler deploy
-```
-
-Then set `ENDPOINT` in `src/pages/subscribe.astro` to the worker's
-`/subscribe` URL and commit. Addresses live in KV (keyed by a SHA-256 of the
-email); export them into Buttondown/Mailchimp/listmonk when you start sending,
-or extend the worker to forward directly.
+`/subscribe` renders a real registration form (email + topic checkboxes). It is
+inert until you deploy the included Cloudflare Worker — the full plain-language
+runbook, including how articles get *sent* to subscribers (newsletter provider
+or self-hosted digests), is in [`docs/EMAIL-LIST.md`](docs/EMAIL-LIST.md).
 
 ## Develop
 

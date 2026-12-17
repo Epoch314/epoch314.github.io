@@ -14,6 +14,7 @@ export async function GET(context) {
       description: a.data.description,
       pubDate: a.data.pubDate,
       link: `/articles/${a.id}`,
+      categories: a.data.tags,
     })),
     customData: "<language>en</language>",
   });

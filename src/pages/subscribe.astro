@@ -50,7 +50,8 @@ const tags = allTags(await getCollection("articles")).map((t) => t.tag).slice(0,
   </div>
 
   <script is:inline>
-    // Deploy the Cloudflare Worker in worker/subscribe/, then set this URL:
+    // Activation steps: docs/EMAIL-LIST.md — deploy worker/subscribe/,
+    // then set this URL and commit:
     const ENDPOINT = ""; // e.g. "https://epoch314-subscribe.YOURACCOUNT.workers.dev/subscribe"
 
     const form = document.getElementById("sub-form");

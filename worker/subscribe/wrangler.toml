@@ -1,13 +1,22 @@
-{
-  "name": "epoch314-subscribe",
-  "main": "src/index.js",
-  "compatibility_date": "2026-01-01",
-  "usage_model": "bundled",
-  "kv_namespaces": [
-    { "binding": "SUBS", "id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID" }
-  ],
-  "vars": {
-    "ALLOWED_ORIGIN": "https://epoch314.github.io"
-  },
-  "observability": { "enabled": true }
-}
+name = "epoch314-subscribe"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+usage_model = "bundled"
+
+# Free plan is enough: KV 100k reads/day, cron triggers included.
+
+kv_namespaces = [
+  { binding = "SUBS", id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID" }
+]
+
+[triggers]
+crons = ["0 13 * * *"]   # daily digest check, 13:00 UTC — no-op until email secrets are set
+
+[vars]
+ALLOWED_ORIGIN = "https://epoch314.github.io"
+FEED_URL = "https://epoch314.github.io/rss.xml"
+
+# Secrets (set with `wrangler secret put`, never in this file):
+#   BUTTONDOWN_API_KEY  → mode 2: forward registrations to Buttondown
+#   RESEND_API_KEY      → mode 3: send daily digests ourselves
+#   MAIL_FROM           → mode 3: verified sender, e.g. "epoch314@yourdomain.com"
