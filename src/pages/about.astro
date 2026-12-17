@@ -1,0 +1,67 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="About" description="About Epoch314 — the Telco AI & Cloud review, and its editorial standards.">
+  <section class="page-lede wrap">
+    <span class="kicker-line"><span class="kicker">About</span></span>
+    <h1 class="page-title">Signal, not vendor theatre</h1>
+    <p class="lede">What this publication is, and how it decides what is worth your time.</p>
+  </section>
+
+  <div class="wrap plain-body prose-like">
+    <p>
+      Epoch314 is an independent publication about AI and cloud in telecom networks.
+      It covers foundation models for wireless, benchmarks and datasets, AI-RAN and
+      O-RAN, agents and context governance, AIOps, the open source telco stack, and
+      the cloud-native plumbing underneath it all — from the radio to the core to
+      operations.
+    </p>
+    <p>
+      We write for the people who actually build and operate this stuff, and for the
+      researchers trying to see through the noise. That means every claim is anchored
+      to a primary source: a paper, a spec, a dataset, a repo, a field trial. If a
+      vendor demo cannot be reproduced or a roadmap item cannot be evidenced, we say so
+      — or we do not say anything at all.
+    </p>
+
+    <h2>Editorial standards</h2>
+    <ul>
+      <li><strong>Primary sources only.</strong> Press releases are leads, not evidence. Papers, specs, datasets and repos get linked in full.</li>
+      <li><strong>Deployed &ne; piloted &ne; promised.</strong> We label field evidence for what it is, and treat the difference as the whole story.</li>
+      <li><strong>No hype taxonomy.</strong> "AI-native", "autonomous", "6G-ready" — words must be defined before they are used.</li>
+      <li><strong>Corrections are public.</strong> Errors get an <code>updated</code> note on the article, not a quiet edit.</li>
+      <li><strong>No paywalls, no tracking.</strong> Static pages, an RSS feed, and nothing watching you read.</li>
+    </ul>
+
+    <h2>The map behind the writing</h2>
+    <p>
+      Our articles grow out of two open, curated maps maintained by the
+      <a href="https://github.com/Epoch314">Epoch314</a> organization:
+    </p>
+    <ul>
+      <li><a href="https://github.com/Epoch314/awesome-telco-ai">awesome-telco-ai</a> — the open map of Telco AI: telecom LLMs, benchmarks, datasets, AI-RAN/O-RAN, agents, context governance and field evidence.</li>
+      <li><a href="https://github.com/Epoch314/awesome-telco-cloud">awesome-telco-cloud</a> — the Telco Cloud ecosystem: open source network functions, orchestration, and hands-on resources.</li>
+    </ul>
+    <p>
+      Series on this site expand sections of those maps into prose: what exists, what
+      is measured, what is deployed, and what is only a claim. If you want the raw
+      list, go to the repos. If you want the reading, stay here.
+    </p>
+
+    <h2>How often we publish</h2>
+    <p>
+      Long-form articles land as they are ready — we do not publish to fill a calendar.
+      Series run in numbered parts; a planned digest of notable papers, releases and
+      field reports will join the site soon. The surest way to follow along is the
+      <a href="/rss.xml">RSS feed</a>.
+    </p>
+
+    <h2>Colophon</h2>
+    <p>
+      Built with <a href="https://astro.build">Astro</a>, set in Newsreader, Inter and
+      JetBrains Mono. Static HTML, no tracking scripts, dark mode included. Source and
+      drafts live in the open — like everything else we point at.
+    </p>
+  </div>
+</Base>

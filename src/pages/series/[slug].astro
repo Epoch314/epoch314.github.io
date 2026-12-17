@@ -1,0 +1,31 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import ArticleRow from "../../components/ArticleRow.astro";
+import { seriesArticles } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const series = await getCollection("series");
+  return series.map((s) => ({ params: { slug: s.id }, props: { series: s } }));
+}
+
+const { series } = Astro.props;
+const articles = await getCollection("articles");
+const parts = seriesArticles(articles, series.id);
+---
+
+<Base title={series.data.title} description={series.data.description}>
+  <section class="page-lede wrap">
+    <span class="kicker-line"><span class="kicker">{series.data.kicker}</span></span>
+    <h1 class="page-title">{series.data.title}</h1>
+    <p class="lede">{series.data.description}</p>
+  </section>
+  <div class="wrap">
+    <div class="article-list">
+      {parts.map((a) => <ArticleRow article={a} featured={a.data.part === 1} />)}
+    </div>
+    {parts.length === 0 && (
+      <p class="center-note">First article in this series is in the works.</p>
+    )}
+  </div>
+</Base>

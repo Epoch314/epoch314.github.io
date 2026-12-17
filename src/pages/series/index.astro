@@ -1,0 +1,22 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import SeriesCard from "../../components/SeriesCard.astro";
+
+const series = (await getCollection("series")).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title)
+);
+---
+
+<Base title="Series" description="Epoch314 article series on telco AI and cloud.">
+  <section class="page-lede wrap">
+    <span class="kicker-line"><span class="kicker">Longer arcs</span></span>
+    <h1 class="page-title">Series</h1>
+    <p class="lede">Topics too big for one article, told across several.</p>
+  </section>
+  <div class="wrap">
+    <div class="series-grid" style="padding-top: 1.5rem">
+      {series.map((s) => <SeriesCard series={s} />)}
+    </div>
+  </div>
+</Base>

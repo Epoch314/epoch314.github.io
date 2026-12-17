@@ -1,0 +1,22 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import ArticleRow from "../../components/ArticleRow.astro";
+import { published } from "../../lib/content";
+
+const articles = published(await getCollection("articles"));
+---
+
+<Base title="Articles" description="All Epoch314 articles on telco AI and cloud.">
+  <section class="page-lede wrap">
+    <span class="kicker-line"><span class="kicker">The archive</span></span>
+    <h1 class="page-title">Articles</h1>
+    <p class="lede">Every piece we have published, newest first.</p>
+  </section>
+  <div class="wrap">
+    <div class="article-list">
+      {articles.map((a) => <ArticleRow article={a} />)}
+    </div>
+    <p class="center-note">{articles.length} articles · more via RSS</p>
+  </div>
+</Base>

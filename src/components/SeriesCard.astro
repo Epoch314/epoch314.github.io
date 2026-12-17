@@ -1,0 +1,24 @@
+---
+import type { Series } from "../lib/content";
+import type { Article } from "../lib/content";
+import { getCollection } from "astro:content";
+import { seriesArticles } from "../lib/content";
+
+interface Props {
+  series: Series;
+}
+
+const { series } = Astro.props;
+const articles = await getCollection("articles");
+const parts = seriesArticles(articles, series.id);
+---
+
+<a class="series-card" href={`/series/${series.id}`}>
+  <span class="kicker">{series.data.kicker}</span>
+  <h3>{series.data.title}</h3>
+  <p>{series.data.description}</p>
+  <span class="meta">
+    <span>{parts.length} {parts.length === 1 ? "article" : "articles"}</span>
+    {parts.length > 0 && <span>· ongoing</span>}
+  </span>
+</a>

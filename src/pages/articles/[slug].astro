@@ -1,0 +1,107 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import ArticleRow from "../../components/ArticleRow.astro";
+import { readingTime, formatDate, seriesArticles } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const articles = await getCollection("articles", (a) => !a.data.draft);
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+
+const all = await getCollection("articles");
+const seriesEntries = article.data.series
+  ? seriesArticles(all, article.data.series)
+  : [];
+const idx = seriesEntries.findIndex((a) => a.id === article.id);
+const prev = article.data.series ? seriesEntries[idx - 1] : undefined;
+const next = article.data.series ? seriesEntries[idx + 1] : undefined;
+
+// Related: same primary tag, exclude self and same-series neighbours
+const related = (await getCollection("articles", (a) => !a.data.draft && a.id !== article.id))
+  .filter((a) => a.data.tags.some((t) => article.data.tags.includes(t)))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 2);
+---
+
+<Base title={article.data.title} description={article.data.description}>
+  <article>
+    <header class="article-hero wrap">
+      <div class="kicker-line">
+        <span class="kicker">{article.data.tags[0] ?? "essay"}</span>
+      </div>
+      <h1>{article.data.title}</h1>
+      <p class="standfirst">{article.data.description}</p>
+      <div class="meta">
+        <span>{formatDate(article.data.pubDate)}</span>
+        <span>{readingTime(article)}</span>
+        {article.data.tags.map((t) => (
+          <a class="tag-pill" href={`/tags/${t}`}>#{t}</a>
+        ))}
+      </div>
+      <div style="margin-top: 1rem">
+        {seriesEntries.length > 0 && (
+          <span class="series-badge">
+            <span class="dot"></span>
+            Part {article.data.part ?? idx + 1} of {seriesEntries.length} in the series
+          </span>
+        )}
+      </div>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <div class="field-notes">
+      <div class="box">
+        <h2>Series navigation</h2>
+        <ul>
+          {seriesEntries.map((a) => (
+            <li>
+              {a.id === article.id
+                ? <strong>{a.data.title}</strong>
+                : <a href={`/articles/${a.id}`}>{a.data.title}</a>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    {related.length > 0 && (
+      <div class="field-notes" style="padding-top: 1.25rem">
+        <div class="section-head" style="margin: 0 0 0.5rem">
+          <span class="kicker" style="color: var(--ink)">Related reading</span>
+        </div>
+        <div class="article-list">
+          {related.map((a) => <ArticleRow article={a} />)}
+        </div>
+      </div>
+    )}
+
+    <div class="next-prev">
+      {prev ? (
+        <a href={`/articles/${prev.id}`}>
+          <span class="dir">← Previous in series</span>
+          <span class="t">{prev.data.title}</span>
+        </a>
+      ) : (
+        <div class="spacer"></div>
+      )}
+      {next ? (
+        <a class="next" href={`/articles/${next.id}`}>
+          <span class="dir">Next in series →</span>
+          <span class="t">{next.data.title}</span>
+        </a>
+      ) : (
+        <div class="spacer"></div>
+      )}
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,95 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const SITE_NAME = "Epoch314";
+const SITE_TAGLINE = "The Telco AI & Cloud review";
+const { title, description = "Epoch314 — the Telco AI & Cloud review. Evidence-first writing on AI, cloud and the networks in between." } = Astro.props;
+
+const pageTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} — ${SITE_TAGLINE}`;
+
+const nav = [
+  { href: "/articles", label: "Articles" },
+  { href: "/series", label: "Series" },
+  { href: "/tags", label: "Topics" },
+  { href: "/about", label: "About" },
+];
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml" />
+    <meta name="generator" content={Astro.generator} />
+    <script is:inline>
+      const stored = localStorage.getItem("theme");
+      const theme = stored ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap">
+        <a class="wordmark" href="/">Epoch<span class="pi">314</span></a>
+        <nav>
+          {nav.map((item) => (
+            <a href={item.href} aria-current={path === item.href ? "page" : undefined}>{item.label}</a>
+          ))}
+        </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">◐ theme</button>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div style="max-width: 32ch">
+          <a class="wordmark" href="/">Epoch<span class="pi">314</span></a>
+          <p style="margin-top: 0.75rem">
+            Evidence-first writing on AI, cloud and telecom networks — from the radio
+            to the core to operations. Signal, not vendor theatre.
+          </p>
+        </div>
+        <ul>
+          <li><a href="/articles">Articles</a></li>
+          <li><a href="/series">Series</a></li>
+          <li><a href="/tags">Topics</a></li>
+          <li><a href="/about">About &amp; standards</a></li>
+        </ul>
+        <ul>
+          <li><a href="/rss.xml">RSS feed</a></li>
+          <li><a href="https://github.com/Epoch314/awesome-telco-ai">awesome-telco-ai</a></li>
+          <li><a href="https://github.com/Epoch314/awesome-telco-cloud">awesome-telco-cloud</a></li>
+          <li><a href="https://github.com/Epoch314">GitHub org</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script is:inline>
+      const btn = document.getElementById("theme-toggle");
+      btn?.addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem("theme", next);
+      });
+    </script>
+  </body>
+</html>

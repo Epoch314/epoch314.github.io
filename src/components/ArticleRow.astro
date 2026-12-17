@@ -1,0 +1,33 @@
+---
+import type { Article } from "../lib/content";
+import { readingTime, formatDate } from "../lib/content";
+import { getEntry } from "astro:content";
+
+interface Props {
+  article: Article;
+  featured?: boolean;
+}
+
+const { article, featured = false } = Astro.props;
+const series = article.data.series ? await getEntry("series", article.data.series) : undefined;
+---
+
+<a class={`article-row${featured ? " featured" : ""}`} href={`/articles/${article.id}`}>
+  <div class="meta">
+    <span>{formatDate(article.data.pubDate)}</span>
+    <span>{readingTime(article)}</span>
+    {article.data.tags.slice(0, 3).map((t) => (
+      <span style="color: var(--accent)">#{t}</span>
+    ))}
+  </div>
+  <h2 class="headline">{article.data.title}</h2>
+  <p class="standfirst">{article.data.description}</p>
+  <div>
+    {series && (
+      <span class="series-badge">
+        <span class="dot"></span>
+        {series.data.title}{article.data.part ? ` · Part ${article.data.part}` : ""}
+      </span>
+    )}
+  </div>
+</a>
