@@ -1,0 +1,13 @@
+{
+  "name": "epoch314-subscribe",
+  "main": "src/index.js",
+  "compatibility_date": "2026-01-01",
+  "usage_model": "bundled",
+  "kv_namespaces": [
+    { "binding": "SUBS", "id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID" }
+  ],
+  "vars": {
+    "ALLOWED_ORIGIN": "https://epoch314.github.io"
+  },
+  "observability": { "enabled": true }
+}

@@ -596,6 +596,75 @@ a:hover { text-decoration-thickness: 2px; }
 .site-footer a { color: var(--muted); text-decoration: none; }
 .site-footer a:hover { color: var(--accent); }
 
+/* ============ forms ============ */
+
+.form-panel {
+  max-width: 46rem;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  position: relative;
+}
+.form-panel::before {
+  content: ""; position: absolute; top: -1px; left: -1px;
+  width: 14px; height: 14px;
+  border-top: 2px solid var(--accent); border-left: 2px solid var(--accent);
+}
+.form-panel::after {
+  content: ""; position: absolute; bottom: -1px; right: -1px;
+  width: 14px; height: 14px;
+  border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent);
+}
+.form-panel .formhead {
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding: 0.5rem 0.9rem; border-bottom: 1px solid var(--line);
+  font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--muted);
+}
+.form-panel .formhead .sig { color: var(--accent); }
+.form-body { padding: clamp(1.25rem, 4vw, 1.75rem); display: grid; gap: 1.15rem; }
+
+.field label {
+  display: block; font-family: var(--mono); font-size: 0.68rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+  margin-bottom: 0.45rem;
+}
+.field input[type="email"], .field input[type="text"], .field textarea {
+  width: 100%; font-family: var(--mono); font-size: 0.9rem;
+  color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line-strong); border-radius: 4px;
+  padding: 0.65rem 0.75rem;
+}
+.field input:focus, .field textarea:focus {
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.checks { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.check {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-family: var(--mono); font-size: 0.72rem;
+  color: var(--muted); border: 1px solid var(--line-strong);
+  border-radius: 3px; padding: 0.35rem 0.6rem; cursor: pointer;
+  user-select: none;
+}
+.check input { accent-color: var(--accent); }
+.check:has(input:checked) { color: var(--accent); border-color: var(--accent); }
+.btn {
+  justify-self: start;
+  font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--bg);
+  background: var(--accent); border: 1px solid var(--accent);
+  border-radius: 3px; padding: 0.6rem 1.2rem; cursor: pointer;
+}
+.btn:hover { background: var(--accent-dim); border-color: var(--accent-dim); }
+.btn[disabled] { opacity: 0.5; cursor: wait; }
+.form-note {
+  font-family: var(--mono); font-size: 0.72rem; line-height: 1.7;
+  color: var(--muted);
+}
+.form-note.ok { color: var(--accent); }
+.form-note.err { color: var(--amber); }
+
 /* ============ 404 ============ */
 
 .lost { text-align: center; padding: 6rem 1.25rem 7rem; }

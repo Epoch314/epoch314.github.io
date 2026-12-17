@@ -16,6 +16,16 @@ const more = rest.slice(0, 4);
 ---
 
 <Base>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Epoch314",
+    alternateName: "Epoch314 — The Telco AI & Cloud review",
+    url: "https://epoch314.github.io",
+    description: "Evidence-first writing on AI and cloud in telecom networks. Signal, not vendor theatre.",
+    publisher: { "@type": "Organization", name: "Epoch314", url: "https://github.com/Epoch314" },
+  })} />
+
   <section class="masthead wrap">
     <p class="tagline">The Telco AI &amp; Cloud review</p>
     <h1>epoch<span class="pi">314</span></h1>

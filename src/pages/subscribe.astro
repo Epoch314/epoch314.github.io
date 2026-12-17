@@ -1,0 +1,87 @@
+---
+import Base from "../layouts/Base.astro";
+import { getCollection } from "astro:content";
+import { allTags } from "../lib/content";
+
+const tags = allTags(await getCollection("articles")).map((t) => t.tag).slice(0, 8);
+---
+
+<Base title="Subscribe" description="Follow Epoch314 by RSS today; register an email to receive news and compositions by topic of interest once the list is live.">
+  <section class="page-lede wrap">
+    <span class="kicker-line"><span class="kicker">Subscribe</span></span>
+    <h1 class="page-title">Stay in the band</h1>
+    <p class="lede">
+      RSS works today. The email list — news and digests, filtered by topic —
+      is being set up and you can register below.
+    </p>
+  </section>
+
+  <div class="wrap" style="padding-bottom: 3.5rem">
+    <div class="form-panel">
+      <div class="formhead">
+        <span class="sig">●</span>
+        <span>subscribe // email list</span>
+        <span>no tracking · unsubscribe anytime</span>
+      </div>
+      <form class="form-body" id="sub-form">
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required placeholder="you@example.com" autocomplete="email" />
+        </div>
+        <div class="field">
+          <label>Topics of interest</label>
+          <div class="checks">
+            {tags.map((t) => (
+              <label class="check"><input type="checkbox" name="topics" value={t} checked /> #{t}</label>
+            ))}
+          </div>
+        </div>
+        <button class="btn" type="submit" id="sub-btn">Register</button>
+        <p class="form-note" id="sub-note">
+          Your address is stored only to send you new articles and digests on the
+          topics you picked. Nothing else, no analytics, one click to leave.
+        </p>
+        <p class="form-note">
+          Meanwhile, the <a href="/rss.xml">RSS feed</a> carries everything the
+          site publishes.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script is:inline>
+    // Deploy the Cloudflare Worker in worker/subscribe/, then set this URL:
+    const ENDPOINT = ""; // e.g. "https://epoch314-subscribe.YOURACCOUNT.workers.dev/subscribe"
+
+    const form = document.getElementById("sub-form");
+    const note = document.getElementById("sub-note");
+    const btn = document.getElementById("sub-btn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!ENDPOINT) {
+        note.className = "form-note err";
+        note.textContent = "The email list is not active yet — registration opens once it goes live. Follow the RSS feed meanwhile.";
+        return;
+      }
+      const email = document.getElementById("email").value.trim();
+      const topics = [...form.querySelectorAll('input[name="topics"]:checked')].map((c) => c.value);
+      btn.disabled = true;
+      try {
+        const res = await fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, topics }),
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        note.className = "form-note ok";
+        note.textContent = "Signal received — you are registered for: " + (topics.join(", ") || "everything") + ".";
+      } catch (err) {
+        note.className = "form-note err";
+        note.textContent = "Registration failed (" + err.message + "). Try again in a moment.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</Base>

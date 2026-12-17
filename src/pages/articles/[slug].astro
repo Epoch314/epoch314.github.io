@@ -30,7 +30,22 @@ const related = (await getCollection("articles", (a) => !a.data.draft && a.id !=
   .slice(0, 2);
 ---
 
-<Base title={article.data.title} description={article.data.description}>
+<Base title={article.data.title} description={article.data.description} article={{ pubDate: article.data.pubDate, tags: article.data.tags }}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: article.data.title,
+    description: article.data.description,
+    datePublished: article.data.pubDate.toISOString(),
+    ...(article.data.updatedDate ? { dateModified: article.data.updatedDate.toISOString() } : {}),
+    keywords: article.data.tags.join(", "),
+    author: { "@type": "Organization", name: "Epoch314", url: "https://epoch314.github.io" },
+    publisher: { "@type": "Organization", name: "Epoch314", url: "https://epoch314.github.io" },
+    mainEntityOfPage: new URL(`/articles/${article.id}`, Astro.site).href,
+    image: new URL("/og-default.png", Astro.site).href,
+    isPartOf: article.data.series ? { "@type": "BlogSeries", name: article.data.series } : undefined,
+  })} />
+
   <article>
     <div class="win">
       <div class="winhead">
